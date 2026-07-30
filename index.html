@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunal Srivastava — Applied AI/ML Engineer</title>
+<meta name="description" content="Kunal Srivastava — B.Tech CSE at VIT, Applied AI/ML intern at Tally Solutions. LLM systems with deterministic guardrails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFF1F3;
+    --card:#FFFFFF;
+    --ink:#0E1519;
+    --ink-2:#4A5862;
+    --rule:#CDD5DA;
+    --signal:#1B44D8;
+    --display:"Archivo",system-ui,sans-serif;
+    --body:"Source Serif 4",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.55;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--signal);color:#fff;}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px 96px;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast{padding:64px 0 36px;border-bottom:1px solid var(--rule);}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    margin:0 0 22px;
+  }
+  h1{
+    font-family:var(--display);
+    font-variation-settings:"wdth" 118,"wght" 700;
+    font-size:clamp(38px,7.2vw,78px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    margin:0;
+  }
+  .thesis{
+    font-family:var(--display);
+    font-variation-settings:"wdth" 100,"wght" 400;
+    font-size:clamp(19px,2.5vw,27px);
+    line-height:1.35;
+    max-width:22ch;
+    margin:26px 0 0;
+    color:var(--ink);
+  }
+  .thesis b{font-variation-settings:"wdth" 100,"wght" 700;font-weight:400;}
+
+  /* ---------- signature: the constraint band ---------- */
+  .band{margin:44px 0 0;max-width:760px;}
+  .band-strip{
+    position:relative;
+    height:56px;
+    border:1px solid var(--rule);
+    background:
+      repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 1%);
+    background-color:var(--card);
+  }
+  .band-strip::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(to right,var(--signal) 0 1px,transparent 1px 1%);
+    width:100%;
+    animation:narrow 1.7s cubic-bezier(.22,.9,.24,1) .35s forwards;
+  }
+  @keyframes narrow{to{width:22%;}}
+  .band-legend{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    margin-top:10px;
+  }
+  .band-legend span:first-child{color:var(--signal);}
+  @media (prefers-reduced-motion:reduce){
+    .band-strip::after{animation:none;width:22%;}
+  }
+
+  /* ---------- actions ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin:40px 0 0;}
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    padding:13px 20px;
+    border:1px solid var(--ink);
+    display:inline-block;
+    transition:background .18s ease,color .18s ease,transform .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .btn-primary:hover{background:var(--signal);border-color:var(--signal);}
+  .btn-ghost{border-color:var(--rule);color:var(--ink-2);}
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* ---------- layout ---------- */
+  .cols{display:grid;grid-template-columns:180px 1fr;gap:56px;padding-top:56px;}
+  .rail{position:sticky;top:40px;align-self:start;}
+  .rail a{
+    display:block;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    text-decoration:none;
+    padding:7px 0;
+    border-bottom:1px solid transparent;
+  }
+  .rail a:hover{color:var(--signal);}
+
+  section{margin:0 0 68px;scroll-margin-top:32px;}
+  h2{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+    margin:0 0 26px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* ---------- entries ---------- */
+  .entry{margin:0 0 42px;}
+  .entry:last-child{margin-bottom:0;}
+  .when{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    color:var(--signal);
+    margin:0 0 8px;
+  }
+  .role{
+    font-family:var(--display);
+    font-variation-settings:"wdth" 112,"wght" 700;
+    font-size:clamp(21px,2.6vw,26px);
+    letter-spacing:-.01em;
+    line-height:1.15;
+    margin:0;
+  }
+  .org{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-2);
+    margin:7px 0 18px;
+  }
+  ul{margin:0;padding:0;list-style:none;}
+  li{
+    position:relative;
+    padding-left:22px;
+    margin:0 0 13px;
+    max-width:66ch;
+  }
+  li::before{
+    content:"";
+    position:absolute;
+    left:0;top:.72em;
+    width:11px;height:1px;
+    background:var(--signal);
+  }
+  li:last-child{margin-bottom:0;}
+
+  /* ---------- skills ---------- */
+  .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 40px;}
+  .kit h3{
+    font-family:var(--mono);
+    font-size:11.5px;
+    font-weight:500;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--signal);
+    margin:0 0 9px;
+  }
+  .kit p{margin:0;font-size:15.5px;line-height:1.65;color:var(--ink-2);}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 28px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.04em;
+    color:var(--ink-2);
+  }
+  footer a{text-decoration:none;}
+  footer a:hover{color:var(--signal);}
+
+  @media (max-width:820px){
+    .wrap{padding:0 20px 72px;}
+    .mast{padding-top:44px;}
+    .cols{grid-template-columns:1fr;gap:0;padding-top:44px;}
+    .rail{display:none;}
+    body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <p class="eyebrow">Bengaluru, India &nbsp;/&nbsp; B.Tech CSE '28, VIT &nbsp;/&nbsp; Applied AI&thinsp;&#47;&thinsp;ML</p>
+    <h1>Kunal<br>Srivastava</h1>
+    <p class="thesis">I build LLM systems where <b>non-compliant output is structurally impossible to emit.</b></p>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-strip"></div>
+      <div class="band-legend">
+        <span>15&ndash;30 free knobs</span>
+        <span>~100 config knobs</span>
+      </div>
+    </div>
+    <p class="eyebrow" style="margin:14px 0 0;text-transform:none;letter-spacing:.02em;">The action space a deterministic engine leaves open to the model, in TallyPrime's invoice-template generator.</p>
+
+    <nav class="actions">
+      <a class="btn btn-primary" href="Kunal_Srivastava_Resume.pdf">Download résumé (PDF)</a>
+      <a class="btn btn-ghost" href="https://github.com/Kunal-Srivastava1911">GitHub</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/kunal-srivastava-204167397">LinkedIn</a>
+      <a class="btn btn-ghost" href="mailto:kunal.srivastavawwrk14@gmail.com">Email</a>
+    </nav>
+  </header>
+
+  <div class="cols">
+    <aside class="rail">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#education">Education</a>
+    </aside>
+
+    <main>
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <article class="entry">
+          <p class="when">Jun 2026 &mdash; Aug 2026</p>
+          <h3 class="role">Software Engineering Intern, Applied AI/ML</h3>
+          <p class="org">Tally Solutions &middot; Bengaluru</p>
+          <ul>
+            <li>Architected and prototyped an LLM-powered natural-language invoice-template generator for TallyPrime (an ERP used by millions of businesses), using a route &rarr; fix &rarr; configure &rarr; validate pipeline that constrains a grammar-decoded, LoRA-fine-tuned Qwen2.5-3B to a bounded, compliance-safe action space.</li>
+            <li>Built a deterministic Fixation Engine in C++ that pre-computes every legally-mandated field per tax regime, cutting the model's action surface ~70&ndash;85% (from ~100 config knobs to a ~15&ndash;30 free-knob subset); it compiles and runs live in the product.</li>
+            <li>Guaranteed 100% schema-valid output via GBNF grammar-constrained decoding plus a deterministic post-model validator that re-applies statutory locks and drops hallucinated keys.</li>
+            <li>Designed a RAG grounding layer &mdash; few-shot exemplar retrieval over versioned catalog embeddings &mdash; and a deterministic archetype router, reserving model capacity for subjective style only.</li>
+            <li>Designed the cloud serving stack on AWS: the fine-tuned SLM on vLLM across an EKS GPU node pool (continuous batching, prefix caching) behind a stateless API Gateway, with an eval harness gating every canaried model release.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <p class="when">May 2026</p>
+          <h3 class="role">Software Engineering Apprentice</h3>
+          <p class="org">Flo Mobility &middot; Bengaluru</p>
+          <ul>
+            <li>Prototyped a page in the fleet-management dashboard using Google Stitch, porting generated HTML/Tailwind into the app's React component structure and wiring it to live robot-telemetry data.</li>
+            <li>Built and integrated REST endpoints connecting the dashboard front end to backend robot and fleet-telemetry services, handling data fetching, response shaping, and loading/error states.</li>
+            <li>Optimized the telemetry fetch path by trimming endpoint payloads to dashboard-critical fields and adding a short-TTL in-memory cache on repeat polls, reducing time-to-data on refresh.</li>
+            <li>Built an automated client-outreach system in Python that pulled a targeted lead list of construction developers, generated personalized emails with tracked demo-booking CTAs, and sent them via SendGrid with webhook-based open/click tracking.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="entry">
+          <h3 class="role">MediProof &mdash; Health-Insurance Claim Readiness Audit Engine</h3>
+          <p class="org">Python &middot; FastAPI &middot; React &middot; TypeScript</p>
+          <ul>
+            <li>Built a 7-stage documentation-QA pipeline that ingests multi-document health-insurance claim PDFs, extracts every field with a per-field confidence score, and cross-checks documents to surface inconsistencies for human review.</li>
+            <li>Designed a hybrid rule + LLM extraction engine: a deterministic layer (regex, checksums, table arithmetic) fills ~96% of fields, routing only low-confidence values through a schema-validated, budget-capped LLM fallback with record/replay fixtures.</li>
+            <li>Implemented evidence grounding that maps every extracted value to its source bounding box via fuzzy OCR-word matching, powering click-to-evidence review in a confidence-colored dashboard.</li>
+            <li>Engineered for reproducibility with contracts-first Pydantic v2 schemas, deterministic seeds, and 90+ golden-file tests; containerized with Docker Compose and a one-command deploy blueprint.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3 class="role">VITChain &mdash; Blockchain Academic Credential Verification</h3>
+          <p class="org">AWS &middot; Node.js</p>
+          <ul>
+            <li>Designed a serverless verification system on AWS: S3 for tamper-evident certificate storage, API Gateway &rarr; Lambda for verification endpoints, and DynamoDB for role-based access records.</li>
+            <li>Implemented SHA-256 hashing for tamper-resistant certificate validation and QR-based verification workflows.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <h3 class="role">SkyHigh &mdash; Airline Booking Web Application</h3>
+          <p class="org">React &middot; React Router &middot; REST</p>
+          <ul>
+            <li>Developed a multi-page booking interface with flight search, filtering, and sorting via dynamic UI updates, backed by REST-style APIs for flight, booking, and seat management.</li>
+            <li>Designed a cheapest-route finder using Dijkstra's algorithm and built seat-selection and booking workflows with local-storage persistence.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="toolkit">
+        <h2>Toolkit</h2>
+        <div class="kit">
+          <div>
+            <h3>Languages &amp; CS</h3>
+            <p>Python, C, C++, Java, JavaScript, TypeScript, SQL. Data structures &amp; algorithms, OOP, system design, unit testing.</p>
+          </div>
+          <div>
+            <h3>AI / ML</h3>
+            <p>LLMs &amp; SLMs, RAG, LoRA fine-tuning, grammar-constrained decoding (GBNF), structured output, vLLM, guardrails and hallucination mitigation, confidence-scored extraction, human-in-the-loop systems, eval harnesses, synthetic data, MLOps.</p>
+          </div>
+          <div>
+            <h3>Backend &amp; Cloud</h3>
+            <p>FastAPI, Pydantic v2, SQLModel, SQLite/PostgreSQL, document AI and OCR pipelines, AWS (S3, Lambda, API Gateway, DynamoDB, EKS), Kubernetes, Docker &amp; Compose, GPU autoscaling, CI/CD with pytest and vitest.</p>
+          </div>
+          <div>
+            <h3>Web &amp; Tools</h3>
+            <p>React, React Router, Vite, HTML/CSS, Tailwind, Node.js, Express, REST APIs, webhooks, Git, SendGrid, rapidfuzz.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+        <article class="entry">
+          <p class="when">Expected 2028</p>
+          <h3 class="role">B.Tech, Computer Science and Engineering</h3>
+          <p class="org">Vellore Institute of Technology</p>
+        </article>
+      </section>
+
+      <footer>
+        <a href="mailto:kunal.srivastavawwrk14@gmail.com">kunal.srivastavawwrk14@gmail.com</a>
+        <a href="https://github.com/Kunal-Srivastava1911">github.com/Kunal-Srivastava1911</a>
+        <a href="https://linkedin.com/in/kunal-srivastava-204167397">LinkedIn</a>
+        <span>Updated July 2026</span>
+      </footer>
+    </main>
+  </div>
+</div>
+</body>
+</html>
